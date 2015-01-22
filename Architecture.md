@@ -9,6 +9,19 @@ objc
 // URL on server /cat/64 where 64 is the id of the cat
 
 - (NSString *)restPathToResource {
-
+  return @"/cat/%@;
 } 
 `````
+
+We also need an identifier for the object, this is the primary key of the object. Since we want to update the object and not just add additional once the primary key is necessity.
+
+We need to handle the paths for fetching multiple objects. This will be handled in the same way as the single resource.
+
+````
+objc
+- (NSString *)restPathToResources {
+  return @"/cats"
+}
+````
+
+ 
