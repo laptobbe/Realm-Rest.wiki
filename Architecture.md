@@ -4,13 +4,13 @@ The architecture should be based on conventions that you can override if you nee
 
 In the subclass of the RLMObject you could override methods that specify the relative path to this resource on the server. 
 
-````
+```objective-c
 // URL on server /cat/64 where 64 is the id of the cat
 
 - (NSString *)restPathToResource {
   return @"/cat/%@";
 } 
-````
+```
 
 We also need an identifier for the object, this is the primary key of the object. Since we want to update the object and not just add additional once the primary key is necessity.
 
