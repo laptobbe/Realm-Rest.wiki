@@ -8,7 +8,7 @@ In the subclass of the RLMObject you could override methods that specify the rel
 // URL on server /cat/64 where 64 is the id of the cat
 
 - (NSString *)restPathToResource {
-  return @"/cat/%@;
+  return @"/cat/%@";
 } 
 ````
 
@@ -20,6 +20,27 @@ We need to handle the paths for fetching multiple objects. This will be handled 
 - (NSString *)restPathToResources {
   return @"/cats"
 }
+````
+
+There could be different urls for each HTTPMethod so we can provide additional methods if this is needed. But we only use these paths if they are present otherwise the return the same paths as the single resource path.
+
+````
+- (NSString *)restPathToResourceGET {
+  return @"/cat/%@/details";
+}
+
+- (NSString *)restPathToResourcePOST {
+  return @"/cat/%@/create";
+}
+
+- (NSString *)restPathToResourcePUT {
+  return @"/cat/%@/update";
+} 
+
+- (NSString *)restPathToResourceDELETE {
+  return @"/cat/%@/remove";
+} 
+
 ````
 
  
