@@ -54,6 +54,19 @@ There could be different urls for each HTTP method so we can provide additional 
 
 We need to let the user decide when to do the different requests to create, read, update and delete. It should be very explicit when a sync to the rest service will be done.
 
+## Base URL
+
+We should allow the user to set a base URL per realm, but also per model object class if needed. If one is set for the realm this will be the default and any base url defined in the model object will overload that. The URL should be added to the realm object and as class methods for any model objects that want a different base URL.
+
+```objc
+[realm restSetBaseURL:url];
+
++ (NSURL *)restBaseURL {
+  return [NSURL URLFromString:@"http://www.example.com/"];
+}
+
+```
+
 ## Keeping in sync
 
 Since the purpose is to keep the app in sync with the restful service, we need some way of having the request be executed in a sequential order (We don't want the new PUT request to finish before a old PUT request). **Maybe this should be configurable? [#2](/laptobbe/Realm-Rest/issues/2)** 
