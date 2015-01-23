@@ -89,6 +89,8 @@ We should give the user the opportunity to do something when a resource request 
 ```
 ## Example
 
+We should also have versions of these class methods that accept a specific realm.
+
 ```objective-c
   // Fetching a cat
   [Cat restGetWithId:id parameters:paramsDictionary headers:headersDictionary];
