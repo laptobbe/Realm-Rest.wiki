@@ -2,6 +2,8 @@ The architecture should be based on conventions that you can override if you nee
 
 # Paths to resources
 
+## Specify path in the subclass
+
 In the subclass of the RLMObject you could override methods that specify the relative path to this resource on the server. 
 
 ```objective-c
@@ -11,8 +13,11 @@ In the subclass of the RLMObject you could override methods that specify the rel
   return @"/cat/%@";
 } 
 ```
+## Path with identifier
 
 We also need an identifier for the object, this is the primary key of the object. Since we want to update the object and not just add additional once the primary key is necessity.
+
+## Path to multiple objects
 
 We need to handle the paths for fetching multiple objects. This will be handled in the same way as the single resource.
 
@@ -21,6 +26,8 @@ We need to handle the paths for fetching multiple objects. This will be handled 
   return @"/cats"
 }
 ```
+
+## Different paths for different HTTP methods
 
 There could be different urls for each HTTP method so we can provide additional methods if this is needed. But we only use these paths if they are present otherwise the return the same paths as the single resource path.
 
@@ -57,9 +64,7 @@ We need to let the user add parameters and headers to the requests. These parame
 
 ## Persistent network queue
 
-??
-persist the requests so that they can be rerun if there was a network failure for example
-
+We want to persist the requests so that they can be rerun if there was a network failure for example. We also need some rules for when the request is remove. **Maybe they user should be able to configure what counts as a failure, something that can be retried and a success? [#3](/laptobbe/Realm-Rest/issues/3)**
 
 ## Completion
 
