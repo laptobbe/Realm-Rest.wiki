@@ -117,7 +117,3 @@ We should take advantage of the existing [Realm-JSON project](https://github.com
 
 We will start by supporting only JSON, eventually we could add support for other formats if the demand for it is high enough.
 
-
-
-# Suggestions for the restful service
-
