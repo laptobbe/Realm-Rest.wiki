@@ -107,8 +107,17 @@ We should also let the user perform rest request on a existing model object. The
 
   // Delete cat
   [self.cat restDeleteWithParameters:paramsDictionary headers:headersDictionary];
-
 ```
-# Suggestions for the restful service
 
+# Mapping model objects
+
+We should take advantage of the existing [Realm-JSON project](https://github.com/matthewcheok/Realm-JSON) to help with the JSON mapping. It uses methods on the model class to determine how we should parse the incoming JSON.
+
+## Other transport protocols
+
+We will start by supporting only JSON, eventually we could add support for other formats if the demand for it is high enough.
+
+
+
+# Suggestions for the restful service
 
