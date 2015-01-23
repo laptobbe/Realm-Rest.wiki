@@ -16,15 +16,15 @@ We also need an identifier for the object, this is the primary key of the object
 
 We need to handle the paths for fetching multiple objects. This will be handled in the same way as the single resource.
 
-````
+```objective-c
 - (NSString *)restPathToResources {
   return @"/cats"
 }
-````
+```
 
 There could be different urls for each HTTPMethod so we can provide additional methods if this is needed. But we only use these paths if they are present otherwise the return the same paths as the single resource path.
 
-````
+```objective-c
 - (NSString *)restPathToResourceGET {
   return @"/cat/%@/details";
 }
@@ -41,6 +41,6 @@ There could be different urls for each HTTPMethod so we can provide additional m
   return @"/cat/%@/remove";
 } 
 
-````
+```
 
  
