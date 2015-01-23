@@ -132,17 +132,17 @@ We should also have versions of these class methods that accept a specific realm
 We should also let the user perform rest request on a existing model object. The model object should not need to be refetched, based on the [autoRefresh](http://realm.io/docs/cocoa/0.80.0/api/Classes/RLMRealm.html#//api/name/autorefresh) feature of realms. In this case we should translate the object into JSON to send to the backend. And give the user the ability to add additional parameters and headers.
 
 ```objective-c
-  // Fetching a cat
-  [self.cat restGetWithParameters:paramsDictionary headers:headersDictionary];
+// Fetching a cat
+[self.cat restGetWithParameters:paramsDictionary headers:headersDictionary];
 
-  // Creating cat
-  [self.cat restPostWithParameters:paramsDictionary headers:headersDictionary];
+// Creating cat
+[self.cat restPostWithParameters:paramsDictionary headers:headersDictionary];
 
-  // Updating cat
-  [self.cat restPutWithParameters:paramsDictionary headers:headersDictionary];
+// Updating cat
+[self.cat restPutWithParameters:paramsDictionary headers:headersDictionary];
 
-  // Delete cat
-  [self.cat restDeleteWithParameters:paramsDictionary headers:headersDictionary];
+// Delete cat
+[self.cat restDeleteWithParameters:paramsDictionary headers:headersDictionary];
 ```
 
 # Mapping model objects
