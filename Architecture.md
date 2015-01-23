@@ -42,6 +42,10 @@ This is what we should do for single objects as a default if no methods
 
 For multiple objects we should append an 's' to the end of the class name as a default.
 
+```
+/<lowerCaseClassName>s
+```
+
 ## Different paths for different HTTP methods
 
 There could be different urls for each HTTP method so we can provide additional methods if this is needed. But we only use these paths if they are present otherwise the return the same paths as the single resource path.
