@@ -105,25 +105,25 @@ We want to persist the requests so that they can be rerun if there was a network
 We should give the user the opportunity to do something when a resource request completes. Since we want to persist the requests. We can't rely on the caller still being alive, so a block based API will not work. Instead we should use NSNotifications with specific information about the request. Such as what model object (id), raw http response, success or failure, detailed NSError, status of request (if request was removed or will be retried). Each model class should have it's own notification to avoid having to check if this notification was for the model object being worked on.
 
 ```objective-c
-  // Regestring for callback notifications
-  [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(catRequestComplete:) name:[Cat restNotification] object:nil];
+// Regestring for callback notifications
+[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(catRequestComplete:) name:[Cat restNotification] object:nil];
 ```
 ## Example
 
 We should also have versions of these class methods that accept a specific realm.
 
 ```objective-c
-  // Fetching a cat
-  [Cat restGetWithId:id parameters:paramsDictionary headers:headersDictionary];
+// Fetching a cat
+[Cat restGetWithId:id parameters:paramsDictionary headers:headersDictionary];
 
-  // Creating cat
-  [Cat restPostWithId:id parameters:paramsDictionary headers:headersDictionary];
+// Creating cat
+[Cat restPostWithId:id parameters:paramsDictionary headers:headersDictionary];
 
-  // Updating cat
-  [Cat restPutWithId:id parameters:paramsDictionary headers:headersDictionary];
+// Updating cat
+[Cat restPutWithId:id parameters:paramsDictionary headers:headersDictionary];
 
-  // Delete cat
-  [Cat restDeleteWithId:id parameters:paramsDictionary headers:headersDictionary];
+// Delete cat
+[Cat restDeleteWithId:id parameters:paramsDictionary headers:headersDictionary];
 
 ```
 
