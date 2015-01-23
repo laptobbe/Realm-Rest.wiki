@@ -126,7 +126,7 @@ We should also let the user perform rest request on a existing model object. The
 
 # Mapping model objects
 
-We should take advantage of the existing [Realm-JSON project](https://github.com/matthewcheok/Realm-JSON) to help with the JSON mapping. It uses methods on the model class to determine how we should parse the incoming JSON.
+We should take advantage of the existing [Realm-JSON project](https://github.com/matthewcheok/Realm-JSON) to help with the JSON mapping. It uses methods on the model class to determine how we should parse the incoming and outgoing JSON.
 
 ## Other transport protocols
 
