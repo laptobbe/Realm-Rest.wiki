@@ -47,11 +47,47 @@ There could be different urls for each HTTP method so we can provide additional 
 
 We need to let the user decide when to do the different requests to create, read, update and delete. It should be very explicit when a sync to the rest service will be done.
 
-Since the purpose is to keep the app in sync with the restful service, we need some way of having the request be executed in a sequential order (We don't want the new PUT request to finish before a old PUT request). **Maybe this should be configurable?**
+## Keeping in sync
+
+Since the purpose is to keep the app in sync with the restful service, we need some way of having the request be executed in a sequential order (We don't want the new PUT request to finish before a old PUT request). **Maybe this should be configurable? [#2](/laptobbe/Realm-Rest/issues/2)** 
 
 ## Parameters & Headers
 
-# Suggestions for the restful service
+We need to let the user add parameters and headers to the requests. These parameters might not always be the same, not even for the same type of request. So we let the user send them when they call the method.
 
+## Persistent network queue
+
+??
+persist the requests so that they can be rerun if there was a network failure for example
+
+
+## Completion
+
+We should give the user the opportunity to do something when a resource request completes. Since we want to persist the requests. We can't rely on the caller still being alive, so a block based API will not work. Instead we should use NSNotifications with specific information about the request. Such as what model object, raw http response, success or failure, detailed NSError, status of request (if request was removed or will be retried). Each model class should have it's own notification to avoid having to check if this notification was for the model object being worked on.
+
+## Example
+
+```objective-c
+  // Regestring for callback notifications
+  [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(catRequestComplete:) name:[Cat restNotification] object:nil];
+
+  // Fetching a cat
+  [Cat restGetWithParamerters:paramsDictionary headers:headersDictionary];
+
+- (NSString *)restPathToResourcePOST {
+  return @"/cat/%@/create";
+}
+
+- (NSString *)restPathToResourcePUT {
+  return @"/cat/%@/update";
+} 
+
+- (NSString *)restPathToResourceDELETE {
+  return @"/cat/%@/remove";
+} 
+
+```
+
+# Suggestions for the restful service
 
 
