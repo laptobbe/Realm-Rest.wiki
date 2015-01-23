@@ -9,7 +9,7 @@ In the subclass of the RLMObject you could override methods that specify the rel
 ```objective-c
 // URL on server /cat/64 where 64 is the id of the cat
 
-- (NSString *)restPathToResource {
++ (NSString *)restPathToResource {
   return @"/cat/%@";
 } 
 ```
@@ -22,7 +22,7 @@ We also need an identifier for the object, this is the primary key of the object
 We need to handle the paths for fetching multiple objects. This will be handled in the same way as the single resource.
 
 ```objective-c
-- (NSString *)restPathToResources {
++ (NSString *)restPathToResources {
   return @"/cats"
 }
 ```
@@ -32,19 +32,19 @@ We need to handle the paths for fetching multiple objects. This will be handled 
 There could be different urls for each HTTP method so we can provide additional methods if this is needed. But we only use these paths if they are present otherwise the return the same paths as the single resource path.
 
 ```objective-c
-- (NSString *)restPathToResourceGET {
++ (NSString *)restPathToResourceGET {
   return @"/cat/%@/details";
 }
 
-- (NSString *)restPathToResourcePOST {
++ (NSString *)restPathToResourcePOST {
   return @"/cat/%@/create";
 }
 
-- (NSString *)restPathToResourcePUT {
++ (NSString *)restPathToResourcePUT {
   return @"/cat/%@/update";
 } 
 
-- (NSString *)restPathToResourceDELETE {
++ (NSString *)restPathToResourceDELETE {
   return @"/cat/%@/remove";
 } 
 
@@ -68,31 +68,32 @@ We want to persist the requests so that they can be rerun if there was a network
 
 ## Completion
 
-We should give the user the opportunity to do something when a resource request completes. Since we want to persist the requests. We can't rely on the caller still being alive, so a block based API will not work. Instead we should use NSNotifications with specific information about the request. Such as what model object, raw http response, success or failure, detailed NSError, status of request (if request was removed or will be retried). Each model class should have it's own notification to avoid having to check if this notification was for the model object being worked on.
-
-## Example
+We should give the user the opportunity to do something when a resource request completes. Since we want to persist the requests. We can't rely on the caller still being alive, so a block based API will not work. Instead we should use NSNotifications with specific information about the request. Such as what model object (id), raw http response, success or failure, detailed NSError, status of request (if request was removed or will be retried). Each model class should have it's own notification to avoid having to check if this notification was for the model object being worked on.
 
 ```objective-c
   // Regestring for callback notifications
   [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(catRequestComplete:) name:[Cat restNotification] object:nil];
+```
+## Example
 
+```objective-c
   // Fetching a cat
-  [Cat restGetWithParamerters:paramsDictionary headers:headersDictionary];
+  [Cat restGetWithId:id parameters:paramsDictionary headers:headersDictionary];
 
-- (NSString *)restPathToResourcePOST {
-  return @"/cat/%@/create";
-}
+  // Creating cat
+  [Cat restPostWithId:id parameters:paramsDictionary headers:headersDictionary];
 
-- (NSString *)restPathToResourcePUT {
-  return @"/cat/%@/update";
-} 
+  // Updating cat
+  [Cat restPutWithId:id parameters:paramsDictionary headers:headersDictionary];
 
-- (NSString *)restPathToResourceDELETE {
-  return @"/cat/%@/remove";
-} 
+  // Delete cat
+  [Cat restDeleteWithId:id parameters:paramsDictionary headers:headersDictionary];
 
 ```
 
+## Based on existing object
+
+We should also let the user perform rest request on a existing model object. The model object should not need to be refetched, based on the [autoRefresh](http://realm.io/docs/cocoa/0.80.0/api/Classes/RLMRealm.html#//api/name/autorefresh) feature of realms.
 # Suggestions for the restful service
 
 
