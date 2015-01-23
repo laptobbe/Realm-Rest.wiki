@@ -56,7 +56,7 @@ We need to let the user decide when to do the different requests to create, read
 
 ## Base URL
 
-We should allow the user to set a base URL per realm, but also per model object class if needed. If one is set for the realm this will be the default and any base url defined in the model object will overload that. The URL should be added to the realm object and as class methods for any model objects that want a different base URL.
+We should allow the user to set a base URL per realm, but also per model object class if needed. If one is set for the realm this will be the default and any base url defined in the model object will overload that. The URL should be added to the realm object and as class methods for any model objects that want a different base URL. This will allow the user to build a structure where you have one realm that interacts with multiple API's. The user will also be able to have a separate Realm for each API.
 
 ```objc
 [realm restSetBaseURL:url];
