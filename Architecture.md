@@ -152,3 +152,39 @@ We should take advantage of the existing [Realm-JSON project](https://github.com
 ## Other transport protocols
 
 We will start by supporting only JSON, eventually we could add support for other formats if the demand for it is high enough.
+
+# Classes
+
+## RestMapper
+Responsible for mapping objects returned from network requests into model objects.
+
+## RestRequestSerialiser 
+Responsible for serialising and deserialising the network requests from disk.
+
+## RestRequestBuilder
+Responsible for construction network request from a model object, parameters and headers.
+
+## RestRequestQueue
+Responsible for dequeuing network requests and performing them.
+
+## RestNotifier
+Responsible for notifying the application.  
+
+## RestPathFinder
+Responsible for identifying the path for a specific operation and model object. 
+
+## RestOrchestrator
+Responsible for initiating the REST process and passing information between the different steps.
+
+# Categories
+
+## RLMObject+Rest
+Adds the instance and class methods for CRUD operation as well as the multi get function.
+
+## RLMRealm+Rest
+Adds the base url property to a realm object.
+
+# Protocols
+
+## RestModelObjectProtocol
+Protocol for the path methods and base url methods on a RLMObject subclass.
