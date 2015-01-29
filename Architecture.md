@@ -189,3 +189,4 @@ Protocol for the path methods and base url methods on a RLMObject subclass.
 * [NSString-URLEncode](https://github.com/kevinrenskers/NSString-URLEncode)
 * [NSURL+QueryDictionary](https://github.com/itsthejb/NSURL-QueryDictionary)
 * [KTBTaskQueue](https://github.com/kevboh/KTBTaskQueue)
+* [AFNetworking](https://github.com/AFNetworking/AFNetworking)
