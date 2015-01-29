@@ -2,8 +2,6 @@ The architecture should be based on conventions that you can override if you nee
 
 # Paths to resources
 
-
-
 ## Specify path in the subclass
 
 In the subclass of the RLMObject you could override methods that specify the relative path to this resource on the server. 
@@ -32,10 +30,16 @@ We need to handle the paths for fetching multiple objects. This will be handled 
 ## Defaults
 
 ### Single object
-This is what we should do for single objects as a default if no methods 
+This is what we should do for single objects as a default if the http method is GET, PUT, DELETE
 
 ```
 /<lowerCaseClassName>/<primaryKeyValue>
+```
+
+This is what we should do for single objects as a default if the http method is POST
+
+```
+/<lowerCaseClassName>
 ```
 
 ### Multiple objects
