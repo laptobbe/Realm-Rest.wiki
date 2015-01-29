@@ -155,14 +155,11 @@ We will start by supporting only JSON, eventually we could add support for other
 ## RestMapper
 Responsible for mapping objects returned from network requests into model objects.
 
-## RestRequestSerialiser 
-Responsible for serialising and deserialising the network requests from disk.
-
 ## RestRequestBuilder
 Responsible for construction network request from a model object, parameters and headers.
 
 ## RestRequestQueue
-Responsible for dequeuing network requests and performing them.
+Responsible for dequeuing network requests and performing them. Based on KTBTaskQueue to persist the requests to disk and execute in order.
 
 ## RestNotifier
 Responsible for notifying the application.  
@@ -185,3 +182,10 @@ Adds the base url property to a realm object.
 
 ## RestModelObjectProtocol
 Protocol for the path methods and base url methods on a RLMObject subclass.
+
+# Dependencies
+
+* [Realm](https://github.com/realm/realm-cocoa)
+* [NSString-URLEncode](https://github.com/kevinrenskers/NSString-URLEncode)
+* [NSURL+QueryDictionary](https://github.com/itsthejb/NSURL-QueryDictionary)
+* [KTBTaskQueue](https://github.com/kevboh/KTBTaskQueue)
