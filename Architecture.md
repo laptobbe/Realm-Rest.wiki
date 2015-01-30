@@ -100,16 +100,16 @@ We should also have versions of these class methods that accept a specific realm
 
 ```objective-c
 // Fetching a cat
-[Cat restGetWithId:id parameters:params headers:headers];
+[Cat restGetWithId:id parameters:params headers:headers realm:realm];
 
 // Creating cat
-[Cat restPostWithId:id parameters:params headers:headers];
+[Cat restPostWithId:id parameters:params headers:headers realm:realm];
 
 // Updating cat
-[Cat restPutWithId:id parameters:params headers:headers];
+[Cat restPutWithId:id parameters:params headers:headers realm:realm];
 
 // Delete cat
-[Cat restDeleteWithId:id parameters:params headers:headers];
+[Cat restDeleteWithId:id parameters:params headers:headers realm:realm];
 
 ```
 
