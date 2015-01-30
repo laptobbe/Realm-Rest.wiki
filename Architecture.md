@@ -145,7 +145,7 @@ We will start by supporting only JSON, eventually we could add support for other
 Responsible for mapping objects returned from network requests into model objects.
 
 ## RestRequestBuilder
-Responsible for construction network request from a model object, parameters and headers.
+Responsible for construction network request from parameters and headers and user info.
 
 ## RestRequestQueue
 Responsible for dequeuing network requests and performing them. Based on KTBTaskQueue to persist the requests to disk and execute in order.
@@ -154,7 +154,7 @@ Responsible for dequeuing network requests and performing them. Based on KTBTask
 Responsible for notifying the application.  
 
 ## RestPathFinder
-Responsible for identifying the path for a specific operation and model object. 
+Responsible for identifying the path for a specific operation and model object. And the base url for objects 
 
 ## RestOrchestrator
 Responsible for initiating the REST process and passing information between the different steps.
