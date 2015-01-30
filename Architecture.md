@@ -4,23 +4,10 @@ The architecture should be based on conventions that you can override if you nee
 
 ## Specify path in the subclass
 
-In the subclass of the RLMObject you could override methods that specify the relative path to this resource on the server. 
-
-## Path with identifier
-
-We also need an identifier for the object, this is the primary key of the object. Since we want to update the object and not just add additional once the primary key is necessity.
-
-## Path to multiple objects
-
-We need to handle the paths for fetching multiple objects. This will be handled in the same way as the single resource.
-
-```objective-c
-+ (NSString *)restPathToResources {
-  return @"/cats"
-}
-```
+In the subclass of the RLMObject you could override methods that specify the relative path to this resource on the server. You can specify paths both on an instance level and a class level. The instance versions of the urls can be used to access specific properties on the instance that are needed for path construction.
 
 ## Defaults
+This is how the paths will be calculated if there is no specific implementation 
 
 ### Single object
 This is what we should do for single objects as a default if the http method is GET, PUT, DELETE
@@ -43,25 +30,27 @@ For multiple objects we should append an 's' to the end of the class name as a d
 /<lowerCaseClassName>s
 ```
 
-## Different paths for different HTTP methods
-
-There could be different urls for each HTTP method so we can provide additional methods if this is needed. But we only use these paths if they are present otherwise the return the same paths as the single resource path.
+## Methods
 
 ```objective-c
-+ (NSString *)restPathToResourceGET {
-  return @"/cat/%@/details";
++ (NSString *)restPathToResourceGET
+- (NSString *)restPathToResourceGET {
+  return [NSString stringWithFormat:@"/cat/%@/details", self.catId];
 }
 
+- (NSString *)restPathToResourcePOST
 + (NSString *)restPathToResourcePOST {
-  return @"/cat/%@/create";
+  return @"/cat/create";
 }
 
-+ (NSString *)restPathToResourcePUT {
-  return @"/cat/%@/update";
++ (NSString *)restPathToResourcePUT
+- (NSString *)restPathToResourcePUT {
+  return [NSString stringWithFormat:@"/cat/%@/update", self.catId];
 } 
 
-+ (NSString *)restPathToResourceDELETE {
-  return @"/cat/%@/remove";
++ (NSString *)restPathToResourceDELETE
+- (NSString *)restPathToResourceDELETE {
+  return [NSString stringWithFormat:@"/cat/%@/delete", self.catId];
 } 
 
 ```
@@ -111,16 +100,16 @@ We should also have versions of these class methods that accept a specific realm
 
 ```objective-c
 // Fetching a cat
-[Cat restGetWithId:id parameters:paramsDictionary headers:headersDictionary];
+[Cat restGetWithId:id parameters:params headers:headers];
 
 // Creating cat
-[Cat restPostWithId:id parameters:paramsDictionary headers:headersDictionary];
+[Cat restPostWithId:id parameters:params headers:headers];
 
 // Updating cat
-[Cat restPutWithId:id parameters:paramsDictionary headers:headersDictionary];
+[Cat restPutWithId:id parameters:params headers:headers];
 
 // Delete cat
-[Cat restDeleteWithId:id parameters:paramsDictionary headers:headersDictionary];
+[Cat restDeleteWithId:id parameters:params headers:headers];
 
 ```
 
@@ -130,16 +119,16 @@ We should also let the user perform rest request on a existing model object. The
 
 ```objective-c
 // Fetching a cat
-[self.cat restGetWithParameters:paramsDictionary headers:headersDictionary];
+[self.cat restGetWithParameters:params headers:headers];
 
 // Creating cat
-[self.cat restPostWithParameters:paramsDictionary headers:headersDictionary];
+[self.cat restPostWithParameters:params headers:headers];
 
 // Updating cat
-[self.cat restPutWithParameters:paramsDictionary headers:headersDictionary];
+[self.cat restPutWithParameters:params headers:headers];
 
 // Delete cat
-[self.cat restDeleteWithParameters:paramsDictionary headers:headersDictionary];
+[self.cat restDeleteWithParameters:params headers:headers];
 ```
 
 # Mapping model objects
