@@ -175,6 +175,7 @@ Protocol for the path methods and base url methods on a RLMObject subclass.
 # Dependencies
 
 * [Realm](https://github.com/realm/realm-cocoa)
+* [Realm-Json](https://github.com/matthewcheok/Realm-JSON)
 * [NSString-URLEncode](https://github.com/kevinrenskers/NSString-URLEncode)
 * [NSURL+QueryDictionary](https://github.com/itsthejb/NSURL-QueryDictionary)
 * [KTBTaskQueue](https://github.com/kevboh/KTBTaskQueue)
