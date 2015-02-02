@@ -141,9 +141,6 @@ We will start by supporting only JSON, eventually we could add support for other
 
 # Classes
 
-## RestMapper
-Responsible for mapping objects returned from network requests into model objects.
-
 ## RestRequestBuilder
 Responsible for construction network request from parameters and headers and user info.
 
