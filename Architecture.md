@@ -96,7 +96,7 @@ We should give the user the opportunity to do something when a resource request 
 ```
 ## Example
 
-We should also have versions of these class methods that accept a specific realm.
+It could look something like this
 
 ```objective-c
 // Fetching a cat
@@ -119,16 +119,16 @@ We should also let the user perform rest request on a existing model object. The
 
 ```objective-c
 // Fetching a cat
-[self.cat restGetWithParameters:params headers:headers];
+[self.cat restWithMethod:GET parameters:params headers:headers];
 
 // Creating cat
-[self.cat restPostWithParameters:params headers:headers];
+[self.cat restWithMethod:POST parameters:params headers:headers];
 
 // Updating cat
-[self.cat restPutWithParameters:params headers:headers];
+[self.cat restWithMethod:PUT parameters:params headers:headers];
 
 // Delete cat
-[self.cat restDeleteWithParameters:params headers:headers];
+[self.cat restWithMethod:DELETE parameters:params headers:headers];
 ```
 
 # Mapping model objects
